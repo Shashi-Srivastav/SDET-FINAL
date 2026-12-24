@@ -1,0 +1,59 @@
+1. CS Core Concepts and Interview Questions
+2. SDET Manula and Automations topics and Notes
+3. Python and Pytest Code & Interview Questions
+4. Playwright code and Interview Questions
+5. Project all Knowladge with code explanitation
+6. DSA Questions or Java Sheet Leetcode
+7. Api Testing Json Postman and Python code
+8. CUSTOM PROJCT WEBSITE WITH ALL QA INBUILD
+9. Playwright functions
+
+
+
+
+
+2. Number manipulation (using % and /)
+
+Reverse a number, sum of digits, count digits
+Palindrome number, Armstrong number
+GCD and LCM
+
+3. Arrays
+
+Largest and second largest element
+Reverse an array in place, rotate by k
+Move zeros to the end, remove duplicates from a sorted array
+Missing number, merge two sorted arrays
+
+4. Strings
+
+Reverse a string, check palindrome
+Count vowels, character frequency
+Anagram check, first non-repeating character
+
+5. Searching and sorting
+
+Linear and binary search
+Bubble, selection and insertion sort first, then merge and quick sort
+
+6. Recursion
+
+Factorial, Fibonacci, sum of an array
+Reverse a string, power(x, n)
+
+7. Collections (essential for LeetCode)
+
+ArrayList: add, get, set, remove
+HashMap and HashSet: frequency counting, finding duplicates, Two Sum
+Stack and Deque: valid parentheses
+Queue and PriorityQueue: BFS basics, kth largest element
+
+Java things to know well
+
+StringBuilder instead of += inside loops
+== vs .equals()
+int overflow and when to use long
+Arrays.sort() and Collections.sort()
+Time and space complexity (Big O)
+
+Then start LeetCode Easy: Two Sum, Valid Parentheses, Valid Anagram, Contains Duplicate, Best Time to Buy and Sell Stock, Merge Two Sorted Lists, Binary Search, Maximum Subarray (this one is Medium).

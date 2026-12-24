@@ -1,0 +1,348 @@
+SDET FRESHER INTERVIEW: QUESTIONS AND ANSWERS
+Coding answers are in Java; automation examples use Python. Add imports when running the code.
+
+
+============================================================
+1. INTRODUCTION AND HR
+============================================================
+
+Q1. Tell me about yourself.
+Ans: Use this order: degree, core skills, one project, why testing. Example: "I am a Computer Science fresher. I know Java and have been learning automation with Playwright and pytest. I built a test framework using the Page Object Model. I want to be an SDET because I enjoy both coding and finding where software breaks." Say only what you can explain in follow-up questions.
+
+Q2. Why SDET and not developer?
+Ans: An SDET writes code too, but the goal is quality. You build frameworks and tools that catch defects early and give the team fast feedback. Mention something you actually enjoyed, such as debugging a failing test.
+
+Q3. Explain your project.
+Ans: Cover five points: what the application is, what you tested, the tools and design pattern, one problem you faced and how you solved it, and what you would improve next.
+
+
+============================================================
+2. OOP AND JAVA
+============================================================
+
+Q4. What are a class and an object?
+Ans: A class is a blueprint that defines fields and methods. An object is an instance of that class, created with new, with its own copy of the instance fields.
+
+Q5. Explain the four pillars of OOP with examples.
+Ans: Encapsulation: private fields with public getters and setters. Abstraction: you call driver.get() without knowing the internals. Inheritance: LoginPage extends BasePage. Polymorphism: the same method call behaves differently depending on the object.
+
+Q6. Overloading vs overriding?
+Ans: Overloading: same name, different parameter list, same class or subclass, decided at compile time. Overriding: same signature in a subclass, decided at runtime. Static, private and final methods cannot be overridden.
+
+Q7. Abstract class vs interface?
+Ans: An abstract class can hold instance fields and constructors, and a class can extend only one. An interface describes a capability, a class can implement many, its fields are constants, and it may have default and static methods.
+
+Q8. What is a constructor? What types exist?
+Ans: A special method with the class name and no return type that initialises an object. It can be no-argument or parameterised. Java supplies a default one only if you write none.
+
+Q9. this vs super?
+Ans: this refers to the current object. super refers to the parent class and is used to call its constructor or overridden methods.
+
+Q10. What does static mean?
+Ans: A static member belongs to the class, not to an object. A static method cannot use instance fields directly because no object is implied.
+
+Q11. final, finally and finalize?
+Ans: final stops reassignment, overriding or inheritance. finally is a block that runs after try and catch in normal flow. finalize was a garbage collection hook and is deprecated.
+
+Q12. == vs equals()?
+Ans: For objects, == checks whether both refer to the same object. equals() checks logical equality if overridden. If you override equals(), override hashCode() too.
+
+Q13. Why is String immutable?
+Ans: It enables the string pool, thread safety, secure use of values such as file paths, and cached hash codes.
+
+Q14. String vs StringBuilder vs StringBuffer?
+Ans: String is immutable. StringBuilder is mutable and fast but not synchronised. StringBuffer is mutable and synchronised.
+
+Q15. Checked vs unchecked exceptions?
+Ans: Checked exceptions, such as IOException, must be caught or declared. Unchecked exceptions, such as NullPointerException, extend RuntimeException and need not be.
+
+Q16. throw vs throws?
+Ans: throw raises an exception object. throws declares in the method signature that the method may pass an exception to its caller.
+
+Q17. ArrayList vs LinkedList?
+Ans: ArrayList uses a resizable array: O(1) access, O(n) insert in the middle. LinkedList uses nodes: O(1) insert at the ends, O(n) access by index.
+
+Q18. List vs Set vs Map?
+Ans: List is ordered and allows duplicates. Set holds unique elements. Map holds key-value pairs with unique keys.
+
+Q19. How does HashMap work internally?
+Ans: The key's hashCode picks a bucket. equals() finds the right key within it. Colliding entries form a list that can turn into a balanced tree. The table resizes when the load factor (0.75 by default) is passed.
+
+Q20. What are JDK, JRE and JVM?
+Ans: The JVM runs bytecode. The JRE is the JVM plus libraries. The JDK adds development tools such as the compiler.
+
+Q21. What is garbage collection?
+Ans: The JVM automatically frees memory used by objects that are no longer reachable.
+
+
+============================================================
+3. DBMS AND SQL
+============================================================
+
+Q22. What is a DBMS and how is an RDBMS different?
+Ans: A DBMS stores and manages data. An RDBMS organises it in related tables with keys and is queried with SQL.
+
+Q23. Primary, unique and foreign keys?
+Ans: Primary: unique and not null, one per table. Unique: no duplicates, can allow nulls. Foreign: refers to a key in another table and keeps the relationship valid.
+
+Q24. Explain normalization.
+Ans: It reduces redundancy. 1NF: atomic values. 2NF: 1NF and no partial dependency on part of a composite key. 3NF: 2NF and no transitive dependency. BCNF: every determinant is a candidate key.
+
+Q25. Explain ACID with a bank transfer.
+Ans: Atomicity: debit and credit both happen or neither does. Consistency: rules such as balance limits still hold. Isolation: parallel transfers do not corrupt each other. Durability: once committed, it survives a crash.
+
+Q26. DELETE vs TRUNCATE vs DROP?
+Ans: DELETE removes chosen rows and can use WHERE. TRUNCATE empties the table quickly. DROP removes the table and its structure. Rollback behaviour of TRUNCATE varies by database.
+
+Q27. WHERE vs HAVING?
+Ans: WHERE filters rows before GROUP BY. HAVING filters groups and can use aggregates.
+
+Q28. Types of joins?
+Ans: INNER: matches only. LEFT: all left rows. RIGHT: all right rows. FULL: all rows from both. CROSS: every combination. SELF: a table joined to itself.
+
+Q29. What is an index?
+Ans: A structure, often a B-tree, that speeds up reads. It costs storage and slows writes.
+
+Q30. UNION vs UNION ALL?
+Ans: UNION removes duplicates. UNION ALL keeps them and is usually faster.
+
+Q31. Find the second highest salary.
+    SELECT MAX(salary) FROM employee
+    WHERE salary < (SELECT MAX(salary) FROM employee);
+
+Q32. Find duplicate email addresses.
+    SELECT email, COUNT(*) FROM users
+    GROUP BY email
+    HAVING COUNT(*) > 1;
+
+Q33. Count employees in each department, including empty departments.
+    SELECT d.name, COUNT(e.id)
+    FROM department d
+    LEFT JOIN employee e ON e.dept_id = d.id
+    GROUP BY d.id, d.name;
+
+
+============================================================
+4. OPERATING SYSTEMS
+============================================================
+
+Q34. What does an operating system do?
+Ans: It manages processes, memory, files and devices, and gives programs a safe interface to the hardware.
+
+Q35. Process vs thread?
+Ans: A process has its own address space. Threads in a process share memory, so they are cheaper to create but need synchronisation.
+
+Q36. What is context switching?
+Ans: Saving the state of one process or thread and loading another so the CPU can be shared.
+
+Q37. Common CPU scheduling algorithms?
+Ans: FCFS, Shortest Job First, Priority, and Round Robin with a fixed time slice.
+
+Q38. What is deadlock and how is it handled?
+Ans: Processes wait on each other forever. The four conditions are mutual exclusion, hold and wait, no preemption and circular wait. Break any one to prevent it, or detect and recover.
+
+Q39. What is a race condition?
+Ans: The result depends on the timing of threads touching shared data. Locks or atomic operations prevent it. In testing it often shows up as a flaky failure.
+
+Q40. Mutex vs semaphore?
+Ans: A mutex is owned by one thread and unlocked by it. A semaphore is a counter that allows up to N holders or signals events.
+
+Q41. Paging, virtual memory and thrashing?
+Ans: Paging splits memory into fixed blocks. Virtual memory keeps some pages on disk. Thrashing is when the system spends more time swapping pages than working.
+
+
+============================================================
+5. COMPUTER NETWORKS AND APIS
+============================================================
+
+Q42. Name the OSI layers.
+Ans: Physical, Data Link, Network, Transport, Session, Presentation, Application.
+
+Q43. TCP vs UDP?
+Ans: TCP is connection-based, ordered and reliable (web, email). UDP has no delivery guarantee but low delay (video calls, gaming).
+
+Q44. What is the TCP three-way handshake?
+Ans: SYN, SYN-ACK, ACK. Both sides agree on sequence numbers before sending data.
+
+Q45. What happens when you type a URL?
+Ans: DNS lookup, TCP or QUIC connection, TLS for HTTPS, HTTP request, server processing, response, then rendering.
+
+Q46. HTTP vs HTTPS?
+Ans: HTTPS is HTTP over TLS, which adds encryption, integrity and server authentication.
+
+Q47. What is a REST API?
+Ans: An API style where resources have URLs, are handled with HTTP methods, and each request carries all it needs (stateless). Data is commonly JSON.
+
+Q48. GET, POST, PUT, PATCH and DELETE?
+Ans: Read, create, replace, partly update and remove. GET, PUT and DELETE are idempotent. POST is not, and PATCH is not guaranteed to be.
+
+Q49. Important status codes?
+Ans: 200 OK, 201 Created, 204 No Content, 301 Moved, 400 Bad Request, 401 Unauthenticated, 403 Forbidden, 404 Not Found, 409 Conflict, 429 Too Many Requests, 500 Server Error, 503 Unavailable.
+
+Q50. Cookie vs session vs token?
+Ans: A cookie is data stored by the browser. A session is state kept on the server, usually identified by a cookie. A token such as a JWT carries signed claims that the server verifies.
+
+Q51. How do you test an API?
+Ans: Check status code, response body and schema, headers, response time, authentication, invalid and missing input, boundaries, and that data was really saved.
+
+
+============================================================
+6. SOFTWARE TESTING
+============================================================
+
+Q52. SDLC vs STLC?
+Ans: SDLC covers building software from requirements to maintenance. STLC covers requirement analysis, test planning, test design, environment setup, execution and closure.
+
+Q53. Waterfall vs Agile?
+Ans: Waterfall runs phases in sequence. Agile delivers in short iterations with regular feedback, so testing happens continuously.
+
+Q54. Verification vs validation?
+Ans: Verification: are we building it right (reviews, static checks)? Validation: are we building the right thing (running the product)?
+
+Q55. Test plan, test scenario and test case?
+Ans: A plan describes scope, approach and schedule. A scenario is what to test. A test case gives preconditions, steps, data and expected result.
+
+Q56. Levels of testing?
+Ans: Unit, integration, system and acceptance.
+
+Q57. Black-box, white-box and grey-box?
+Ans: Black-box ignores the code. White-box uses knowledge of the code. Grey-box uses partial knowledge.
+
+Q58. Functional vs non-functional testing?
+Ans: Functional checks what the system does. Non-functional checks how well: performance, security, usability, reliability.
+
+Q59. Smoke vs sanity?
+Ans: Smoke: broad, shallow check that a build is testable. Sanity: narrow check of a particular change. Some teams use the words differently.
+
+Q60. Retesting vs regression?
+Ans: Retesting confirms the fix. Regression confirms nothing else broke.
+
+Q61. Boundary value analysis and equivalence partitioning?
+Ans: For an age field accepting 18 to 60, partitions are below 18, 18 to 60 and above 60. Boundary values are 17, 18, 19, 59, 60 and 61.
+
+Q62. Severity vs priority?
+Ans: Severity is impact on the system. Priority is urgency. A wrong logo: low severity, high priority. A crash in a rarely used report: high severity, possibly low priority.
+
+Q63. Bug life cycle?
+Ans: New, Assigned, Open, Fixed, Retest, Verified, Closed. Other states: Reopened, Rejected, Duplicate, Deferred.
+
+Q64. What goes in a good bug report?
+Ans: Clear title, environment, steps to reproduce, expected and actual results, severity, and screenshots or logs.
+
+Q65. A developer says "it works on my machine". What do you do?
+Ans: Stay factual. Share exact steps, data and logs, compare environments and versions, and reproduce it together.
+
+Q66. The release is tomorrow and testing is incomplete. What do you do?
+Ans: Test the highest-risk areas first, tell the team clearly what is untested and the risk, and let the owners decide.
+
+Q67. How would you test a login page?
+Ans: Valid and invalid credentials, empty fields, password masking, case sensitivity, lockout, SQL injection, session expiry, back button after logout, browsers, screen sizes and accessibility.
+
+
+============================================================
+7. AUTOMATION
+============================================================
+
+Q68. What should and should not be automated?
+Ans: Automate stable, repeated, important and data-heavy checks. Avoid one-time tests, fast-changing screens and judgement about look and feel.
+
+Q69. What is the test automation pyramid?
+Ans: Many unit tests, fewer API or integration tests, and a small number of UI tests, because UI tests are slower and more brittle.
+
+Q70. What is the Page Object Model?
+Ans: Each page has a class that holds its locators and actions. Tests call those actions, so a UI change is fixed in one place.
+
+Q71. What makes a test flaky, and how do you fix it?
+Ans: Timing issues, shared test data, order dependence, unstable locators or environment problems. Find the cause, wait on conditions instead of fixed sleeps, and isolate data. Retries only hide the problem.
+
+Q72. How does Playwright waiting work?
+Ans: Actions such as click wait until the element is actionable. Web-first assertions such as expect(locator).to_be_visible() retry until a timeout.
+
+Q73. Which locators are preferred in Playwright?
+Ans: User-facing ones such as get_by_role, get_by_label and get_by_text, or a test id. Long XPath chains break easily.
+
+Q74. What is a pytest fixture?
+Ans: A function that provides setup, such as a logged-in page, to any test that names it as a parameter. Code after yield is the cleanup.
+    @pytest.fixture
+    def numbers():
+        yield [1, 2, 3]
+    
+    def test_sum(numbers):
+        assert sum(numbers) == 6
+
+Q75. What is parametrization?
+Ans: Running one test with several data sets using @pytest.mark.parametrize.
+
+Q76. What is CI/CD?
+Ans: Continuous integration builds and tests every change automatically. Continuous delivery keeps it ready to release. Tools include Jenkins and GitHub Actions.
+
+Q77. Git: merge vs rebase? fetch vs pull?
+Ans: Merge joins histories, usually with a merge commit. Rebase replays commits on a new base. Fetch downloads changes; pull fetches and then integrates them.
+
+
+============================================================
+8. DATA STRUCTURES AND CODING
+============================================================
+
+Q78. Array vs linked list?
+Ans: Arrays give O(1) index access. Linked lists make insertion cheap once you hold the node but searching is O(n).
+
+Q79. Stack vs queue?
+Ans: Stack is last in, first out. Queue is first in, first out.
+
+Q80. Time complexity of binary search and common sorts?
+Ans: Binary search: O(log n) on sorted data. Merge sort: O(n log n). Quick sort: O(n log n) on average, O(n squared) worst case. Bubble sort: O(n squared).
+
+Q81. Reverse a string.
+    String reverse(String s) {
+        return new StringBuilder(s).reverse().toString();
+    }
+
+Q82. Check for a palindrome.
+    boolean isPalindrome(String s) {
+        int i = 0, j = s.length() - 1;
+        while (i < j)
+            if (s.charAt(i++) != s.charAt(j--)) return false;
+        return true;
+    }
+
+Q83. Count the frequency of each character.
+    Map<Character, Integer> count(String s) {
+        Map<Character, Integer> m = new LinkedHashMap<>();
+        for (char c : s.toCharArray())
+            m.merge(c, 1, Integer::sum);
+        return m;
+    }
+
+Q84. Two Sum: find two indexes that add up to a target.
+    int[] twoSum(int[] a, int target) {
+        Map<Integer, Integer> seen = new HashMap<>();
+        for (int i = 0; i < a.length; i++) {
+            Integer j = seen.get(target - a[i]);
+            if (j != null) return new int[]{j, i};
+            seen.put(a[i], i);
+        }
+        return new int[0];
+    }
+
+Q85. Find the second largest distinct number.
+    Integer secondLargest(int[] a) {
+        Integer first = null, second = null;
+        for (int x : a) {
+            if (first == null || x > first) { second = first; first = x; }
+            else if (x < first && (second == null || x > second)) second = x;
+        }
+        return second;   // null if none exists
+    }
+
+Q86. Check valid parentheses.
+    boolean isValid(String s) {
+        Deque<Character> st = new ArrayDeque<>();
+        for (char c : s.toCharArray()) {
+            if (c == '(') st.push(')');
+            else if (c == '[') st.push(']');
+            else if (c == '{') st.push('}');
+            else if (st.isEmpty() || st.pop() != c) return false;
+        }
+        return st.isEmpty();
+    }
