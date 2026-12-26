@@ -1,0 +1,31 @@
+pytest 
+//assert
+def test_sum():
+    assert 1+2 == 3
+
+pytest.rases
+def test_error():
+    with pytest.raises(ZeroDivisionError):
+    assert 10 / 0 
+
+//fixtures-----
+
+def empty_cart():
+    return []
+
+@pytest.fixture
+def test_cart(empty_cart):
+    empty_cart.append("apple")
+    assert len(empty_cart) == 1
+
+fixture scope -----
+scope = fx, class, module, session
+
+
+@pytest.fixture(scope = "module")
+def scope_fixture():
+    return []
+
+def test_module_send(scope_fixture):
+    scope_fixture.append("ds")
+    assert len(scope_fixture) == 1
